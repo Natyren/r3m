@@ -2,7 +2,7 @@
 #
 # This source code is licensed under the MIT license found in the
 # LICENSE file in the root directory of this source tree.
-from r3m.models.models_r3m import R3M
+from .models.models_r3m import R3M
 
 import os 
 from os.path import expanduser
@@ -13,10 +13,7 @@ import torch
 import copy
 
 VALID_ARGS = ["_target_", "device", "lr", "hidden_dim", "size", "l2weight", "l1weight", "langweight", "tcnweight", "l2dist", "bs"]
-if torch.cuda.is_available():
-    device = "cuda"
-else:
-    device = "cpu"
+device = torch.device('cuda')# if torch.cuda.is_available() else 'cpu')
 
 def cleanup_config(cfg):
     config = copy.deepcopy(cfg)
@@ -111,4 +108,5 @@ def load_r3m_reproduce(modelid):
 
     rep.load_state_dict(r3m_state_dict)
     return rep
-    
+
+__all__ = ['load_r3m', 'load_r3m_reproduce']
